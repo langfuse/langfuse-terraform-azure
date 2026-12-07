@@ -14,7 +14,7 @@ This module aims to provide a production-ready, secure, and scalable deployment 
 
 ```hcl
 module "langfuse" {
-  source = "github.com/langfuse/langfuse-terraform-azure?ref=1.1.2"
+  source = "github.com/langfuse/langfuse-terraform-azure?ref=1.1.3"
 
   domain              = "langfuse.example.com"
   location            = "westeurope"  # Optional: defaults to westeurope
@@ -57,11 +57,11 @@ module "langfuse" {
   use_ddos_protection = true
 
   # Optional: Configure Langfuse Helm chart version
-  langfuse_helm_chart_version = "2.3.0"
+  langfuse_helm_chart_version = "2.3.2"
 
   # Optional: Pin the Langfuse application version. Defaults to the latest
   # release at the time this module version was published.
-  app_version = "4.88.0"
+  app_version = "4.94.0"
 
   # Optional: Deploy the Langfuse AI gateway on gateway.<domain>
   # enable_ai_gateway = true
@@ -186,7 +186,7 @@ The module deploys the Langfuse Helm chart v2 (`langfuse_helm_chart_version`), w
 ```hcl
 module "langfuse" {
   # ...
-  app_version = "4.88.0"
+  app_version = "4.94.0"
 }
 ```
 
@@ -359,8 +359,8 @@ The module creates a complete Langfuse stack with the following Azure components
 | cert_manager_chart_version        | Version of the cert-manager Helm chart                                                                                                                   | string | "v1.20.2"                     |    no    |
 | external_clickhouse               | Use an external ClickHouse (e.g. ClickHouse Cloud) instead of the in-cluster deployment. See [External ClickHouse](#external-clickhouse-bring-your-own). | object | null                          |    no    |
 | external_clickhouse_password      | Password for the external ClickHouse user                                                                                                                | string | ""                            |    no    |
-| langfuse_helm_chart_version       | Version of the Langfuse Helm chart to deploy; AI gateway needs `>= 2.3`                                                                                  | string | "2.3.0"                       |    no    |
-| app_version                       | Langfuse application version (Docker image tag) to deploy. Defaults to the latest release at the time this module version was published.                 | string | "4.88.0"                      |    no    |
+| langfuse_helm_chart_version       | Version of the Langfuse Helm chart to deploy; AI gateway needs `>= 2.3`                                                                                  | string | "2.3.2"                       |    no    |
+| app_version                       | Langfuse application version (Docker image tag) to deploy. Defaults to the latest release at the time this module version was published.                 | string | "4.94.0"                      |    no    |
 | enable_ai_gateway                 | Deploy the Langfuse AI gateway behind Azure Application Gateway on `gateway_domain` with its own TLS certificate and Azure DNS A record. Requires Helm chart `>= 2.3`. | bool | false | no |
 | gateway_domain                    | Domain name for the Langfuse AI gateway; defaults to `gateway.<domain>`                                                                                  | string | null                          |    no    |
 | gateway_ssl_certificate_key_vault_secret_id | Versionless Key Vault secret ID of a PKCS#12 certificate for `gateway_domain` when `enable_ai_gateway` is true. Falls back to `ssl_certificate_key_vault_secret_id` if configured; otherwise a dedicated self-signed certificate is created. | string | `""` | no |
